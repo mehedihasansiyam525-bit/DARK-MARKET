@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>DARK MARKET — Private Access</title>
+<style>
+:root{--red:#e32636;--bg:#090909;--panel:#121212;--muted:#888}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Inter,Arial,sans-serif}
+header{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242424;position:sticky;top:0;background:#090909ed;backdrop-filter:blur(12px);z-index:2}
+.logo{font-weight:900;letter-spacing:3px;font-size:19px}.logo span{color:var(--red)}
+nav{display:flex;gap:24px;color:#aaa;font-size:12px;letter-spacing:1px}nav a{color:inherit;text-decoration:none}
+.cart{border:1px solid #333;padding:10px 14px;border-radius:6px;font-size:12px}
+.hero{padding:76px 7% 55px;max-width:1200px;margin:auto}
+.eyebrow{color:var(--red);font-size:11px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(42px,8vw,82px);line-height:.95;margin:17px 0;letter-spacing:-3px}
+h1 span{color:var(--red)}.sub{color:#999;max-width:490px;line-height:1.7;font-size:14px}
+.hero-line{height:1px;background:linear-gradient(90deg,var(--red),transparent);margin-top:38px}
+.section{padding:25px 7% 80px;max-width:1200px;margin:auto}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}
+.section-head h2{font-size:20px;letter-spacing:1px;margin:0}.section-head small{color:#777}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid #252525;border-radius:9px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:#733039}
+.art{height:190px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#402027,#171113 48%,#0c0c0c 80%)}
+.art:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff17;transform:rotate(45deg)}
+.art .symbol{font-size:60px;color:#e32636;text-shadow:0 0 30px #e3263666;z-index:1}
+.tag{position:absolute;top:13px;left:13px;font-size:9px;letter-spacing:1px;background:#e32636;color:white;padding:6px 8px;border-radius:3px}
+.info{padding:18px}.info h3{font-size:16px;margin:0 0 7px}.info p{font-size:11px;color:#888;line-height:1.5;min-height:34px}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:17px}.price{font-weight:bold;font-size:15px}
+button{cursor:pointer;border:0;background:var(--red);color:white;font-weight:700;letter-spacing:.7px;padding:11px 14px;border-radius:4px;font-size:10px}
+button:hover{background:#ff394b}.ghost{background:#222;border:1px solid #444}.ghost:hover{background:#333}
+footer{border-top:1px solid #222;padding:25px 7%;color:#666;font-size:10px;letter-spacing:1px;display:flex;justify-content:space-between}
+.overlay{display:none;position:fixed;inset:0;background:#000e;z-index:5;align-items:center;justify-content:center;padding:20px}
+.modal{width:min(420px,100%);background:#151515;border:1px solid #3b3030;border-radius:12px;padding:25px;text-align:center;box-shadow:0 20px 90px #000}
+.modal h2{margin:8px 0 6px;font-size:21px}.modal p{color:#aaa;font-size:13px;line-height:1.6}
+.call-avatar{width:76px;height:76px;margin:12px auto 18px;border-radius:50%;display:grid;place-items:center;background:#282020;color:#ff4655;font-size:29px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 13px #e3263612}}
+.call-actions{display:flex;justify-content:center;gap:25px;margin:25px 0 8px}
+.call-actions button{width:58px;height:58px;border-radius:50%;font-size:19px;padding:0}
+.answer{background:#179b58}.decline{background:#c62836}
+.reveal{font-size:clamp(25px,6vw,38px);font-weight:900;line-height:1.15}.reveal span{color:var(--red)}
+.notice{font-size:10px!important;color:#777!important;margin-top:20px}
+@media(max-width:700px){nav{display:none}.grid{grid-template-columns:1fr}.hero{padding-top:55px}.art{height:160px}.section{padding-bottom:50px}footer{gap:12px;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">DARK<span>MARKET</span></div>
+  <nav><a href="#catalog">CATALOGUE</a><a href="#access">PRIVATE ACCESS</a></nav>
+  <div class="cart">BAG <b id="count">0</b></div>
+</header>
+<main>
+<section class="hero" id="access">
+  <div class="eyebrow">PRIVATE ACCESS • EST. 2026</div>
+  <h1>ENTER THE<br><span>DARK SIDE.</span></h1>
+  <p class="sub">A private collection for those who know where to look. Browse the catalogue and request access.</p>
+  <div class="hero-line"></div>
+</section>
+<section class="section" id="catalog">
+  <div class="section-head"><h2>FEATURED ACCESS</h2><small>COLLECTION / 001</small></div>
+  <div class="grid">
+    <article class="card"><div class="art"><span class="tag">LIMITED</span><div class="symbol">⬡</div></div><div class="info"><h3>Obsidian Case</h3><p>A sealed mystery case. Details remain classified.</p><div class="price-row"><span class="price">$49.00</span><button onclick="addItem('Obsidian Case')">ADD TO BAG</button></div></div></article>
+    <article class="card"><div class="art" style="background:radial-gradient(circle,#33202a,#0c0c0c 75%)"><span class="tag">EXCLUSIVE</span><div class="symbol">◈</div></div><div class="info"><h3>Crimson Archive</h3><p>Restricted-looking, entirely fictional catalogue entry.</p><div class="price-row"><span class="price">$79.00</span><button onclick="addItem('Crimson Archive')">ADD TO BAG</button></div></div></article>
+    <article class="card"><div class="art" style="background:radial-gradient(circle,#292929,#0c0c0c 75%)"><span class="tag">NEW</span><div class="symbol">✦</div></div><div class="info"><h3>Midnight Bundle</h3><p>One mysterious package. No real goods or delivery.</p><div class="price-row"><span class="price">$99.00</span><button onclick="addItem('Midnight Bundle')">ADD TO BAG</button></div></div></article>
+  </div>
+  <div style="text-align:center;margin-top:35px"><button onclick="checkout()" style="padding:15px 28px">PROCEED TO CHECKOUT →</button></div>
+</section>
+</main>
+<footer><span>DARK MARKET © 2026</span><span>PRIVATE ACCESS PORTAL</span><span>FICTIONAL PRANK EXPERIENCE</span></footer>
+
+<div class="overlay" id="call">
+  <div class="modal">
+    <div class="eyebrow">INCOMING CALL</div>
+    <div class="call-avatar">☎</div>
+    <h2>UNKNOWN CALLER</h2>
+    <p>Private line · Simulated call</p>
+    <div class="call-actions">
+      <button class="decline" aria-label="Decline" onclick="declineCall()">✕</button>
+      <button class="answer" aria-label="Answer" onclick="answerCall()">☎</button>
+    </div>
+    <p class="notice">Animation only. No phone call is being made.</p>
+  </div>
+</div>
+<div class="overlay" id="reveal">
+  <div class="modal">
+    <div class="eyebrow">ORDER STATUS: CANCELLED</div>
+    <div class="reveal">BRO... 💀<br><span>YOU REALLY THOUGHT?</span></div>
+    <p>You've been pranked. There is no real store, no order, and no payment.</p>
+    <button onclick="closeReveal()">OKAY, FAIR ENOUGH</button>
+  </div>
+</div>
+<script>
+let count=0;
+function addItem(name){count++;document.getElementById('count').textContent=count;const b=document.querySelector('.cart');b.textContent='BAG '+count;}
+function checkout(){
+  document.getElementById('call').style.display='flex';
+}
+function answerCall(){
+  document.getElementById('call').style.display='none';
+  setTimeout(()=>document.getElementById('reveal').style.display='flex',450);
+}
+function declineCall(){
+  document.getElementById('call').style.display='none';
+  document.getElementById('reveal').style.display='flex';
+}
+function closeReveal(){document.getElementById('reveal').style.display='none';}
+</script>
+</body>
+</html>
